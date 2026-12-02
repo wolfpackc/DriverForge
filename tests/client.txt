@@ -1,0 +1,9 @@
+#include <windows.h>
+HANDLE h = CreateFileW(L"\\\\.\\Hello", GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+if (h == INVALID_HANDLE_VALUE) { printf("error %lu\n", GetLastError()); }
+char in[16] = "hola driver";
+char out[16] = {0};
+DWORD ret = 0;
+BOOL ok = DeviceIoControl(h, CTL_CODE(FILE_DEVICE_UNKNOWN, 0x800, METHOD_BUFFERED, FILE_ANY_ACCESS), in, sizeof(in), out, sizeof(out), &ret, NULL);
+CloseHandle(h);
+printf("ok=%d ret=%lu err=%lu\n", ok, ret, GetLastError());

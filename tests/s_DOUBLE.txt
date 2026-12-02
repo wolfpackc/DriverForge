@@ -1,0 +1,7 @@
+HANDLE h = CreateFileW(L"\\\\.\\Bad", GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+char in[24] = "AAAAAAAAAAAAAAAAAAAAAAA";
+char out[16];
+DWORD r = 0;
+BOOL ok = DeviceIoControl(h, IOCTL_DOUBLE, in, sizeof(in), out, sizeof(out), &r, NULL);
+printf("ok=%d r=%lu err=%lu\n", ok, r, GetLastError());
+CloseHandle(h);

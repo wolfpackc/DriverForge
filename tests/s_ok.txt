@@ -1,0 +1,2 @@
+HANDLE h = CreateFileW(L"\\\\.\\Bad", GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+printf("h=%p err=%lu\n", h, GetLastError());

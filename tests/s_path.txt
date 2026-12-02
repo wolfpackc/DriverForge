@@ -1,0 +1,4 @@
+HANDLE a = CreateFileW(L"\\\\.\\Bda", GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+HANDLE b = CreateFileW(L"\\Device\\Bad", GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+HANDLE c = CreateFileW(L"\\\\.\\GLOBALROOT\\Device\\Bad", GENERIC_READ, 0, NULL, OPEN_EXISTING, 0, NULL);
+printf("%p %p %p\n", a, b, c);
